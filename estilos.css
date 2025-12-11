@@ -1,0 +1,347 @@
+/* ------------------------------------------- */
+/* 5. Formulario y Buenas Prácticas: Hoja de estilos externa (styles.css) única y vinculada. */
+/* B. Estilo y Diseño CSS: Hoja de estilos externa: Todo el CSS en un archivo styles.css */
+/* ------------------------------------------- */
+
+/* ------------------------------------------- */
+/* B. Modelo de Caja: Uso correcto de margin, padding, border y box-sizing: border-box. */
+/* ------------------------------------------- */
+* {
+    /* Esto es crucial para manejar el padding y el border dentro del ancho/alto */
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    
+}
+
+body {
+    /* Tipografía y Color: Definir una paleta de colores coherente. */
+    /* Aquí se define una fuente legible (simulando Google Fonts) */
+    font-family: 'Roboto', sans-serif; /* Usar Google Fonts real aquí */
+    line-height: 1.6;
+    color: #333; /* Color de texto oscuro */
+    background-color: #f4f4f4; /* Fondo suave para el cuerpo */
+}
+
+/* Contenedor principal para centrar el contenido */
+main {
+    width: 90%;
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #fff; /* Fondo blanco para el contenido */
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* ------------------------------------------- */
+/* C. Maquetación (Layout): Flexbox (Diseño general y alineación) */
+/* 2. Dominio de CSS y Flexbox: Uso efectivo de display:flex. */
+/* ------------------------------------------- */
+
+/* BARRA DE NAVEGACIÓN (HEADER) */
+header {
+    background-color: #007BFF; /* Color primario (ej. azul para la marca) */
+    color: white;
+    padding: 10px 0;
+    text-align: center;
+}
+
+header h1 {
+    margin-bottom: 10px;
+    font-size: 1.8em;
+}
+
+/* Ejemplo de uso: Barra de navegación horizontal, centrado de contenido (nav-menu) */
+nav {
+    display: flex;
+    justify-content: center; /* Centra horizontalmente el menú */
+}
+
+.nav-menu {
+    list-style: none;
+    display: flex; /* Aplica Flexbox al menú */
+    gap: 20px; /* Espacio entre los elementos del menú */
+}
+
+.nav-menu a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 5px 10px;
+    transition: background-color 0.3s;
+}
+
+.nav-menu a:hover {
+    background-color: #0056b3;
+    border-radius: 5px;
+}
+
+
+/* SECCIÓN HERO (INDEX.HTML) */
+.hero-section {
+    background-color: #e9ecef; /* Fondo de banner (reemplazar con imagen de fondo) */
+    height: 300px; /* Altura del banner */
+    display: flex; /* Para centrar el contenido */
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 20px;
+    /* Aquí iría el CSS para la imagen de fondo:
+    background-image: url('ruta/a/tu/imagen-banner.jpg');
+    background-size: cover;
+    */
+}
+
+.hero-content {
+    background-color: rgba(0, 0, 0, 0.5); /* Fondo semitransparente para el texto */
+    padding: 20px;
+    color: white;
+    border-radius: 5px;
+}
+
+/* SECCIÓN DESTACADOS (INDEX.HTML) */
+/* Uso de Flexbox: 3 elementos alineados */
+.destacados-container {
+    display: flex;
+    justify-content: space-around; /* Distribuye el espacio entre los elementos */
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.destacado-card {
+    flex-basis: calc(33.33% - 20px); /* Ocupa un tercio del espacio menos el gap */
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.destacado-card img {
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 10px;
+}
+
+/* SECCIÓN PRODUCTOS (PRODUCTOS.HTML) */
+/* 2. Dominio de CSS y Flexbox: Conexión aplicación de justify-content, align-items y flex-wrap. */
+/* Tarjetas (cards) visuales alineadas con display: flex y flex-wrap: wrap. */
+.product-cards-container {
+    display: flex;
+    flex-wrap: wrap; /* Permite que las tarjetas salten a la siguiente línea */
+    gap: 20px;
+    justify-content: center; /* Centra las tarjetas en la fila */
+    margin-top: 20px;
+}
+
+.product-card {
+    flex-basis: calc(25% - 20px); /* Cuatro tarjetas por fila (adaptar según necesidad) */
+    min-width: 250px;
+    border: 1px solid #ccc;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.product-card img {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    margin-bottom: 10px;
+}
+
+.price {
+    font-weight: bold;
+    color: #FF5733; /* Color de acento para el precio */
+    margin: 5px 0;
+}
+
+/* SECCIÓN NOSOTROS (NOSOTROS.HTML) - Equipo */
+.equipo {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.miembro-equipo {
+    text-align: center;
+    flex-basis: calc(33.33% - 30px);
+}
+
+.miembro-equipo img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%; /* Fotos redondas */
+    object-fit: cover;
+    margin-bottom: 10px;
+}
+
+/* SECCIÓN GALERÍA (GALERIA.HTML) */
+.galeria-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.galeria-item {
+    flex-basis: calc(33.33% - 15px); /* Tres columnas */
+    overflow: hidden;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.galeria-item img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+}
+
+.galeria-item figcaption {
+    padding: 10px;
+    background-color: #f9f9f9;
+    font-style: italic;
+}
+
+
+/* SECCIÓN BLOG (BLOG.HTML) - Estructura de artículo */
+/* Estructura de lista de artículos (imagen a un lado, texto al otro) */
+.blog-post {
+    display: flex;
+    margin-bottom: 40px;
+    padding: 20px;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    gap: 20px;
+}
+
+.post-image {
+    flex: 0 0 250px; /* Tamaño fijo para la imagen */
+}
+
+.post-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+}
+
+.post-content {
+    flex-grow: 1;
+}
+
+/* Clases para alternar la posición de la imagen (reverse) */
+.flex-row-reverse {
+    flex-direction: row-reverse;
+}
+
+/* SECCIÓN CONTACTO (CONTACTO.HTML) */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 600px;
+    margin: 0 auto 30px auto;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.contact-form div {
+    display: flex;
+    flex-direction: column;
+}
+
+.contact-form label {
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form textarea {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: 100%;
+}
+
+.contact-form button {
+    background-color: #007BFF;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1.1em;
+    transition: background-color 0.3s;
+}
+
+.contact-form button:hover {
+    background-color: #0056b3;
+}
+
+/* Información de Contacto y Mapa */
+.info-contacto {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.details, .map-container {
+    flex-basis: calc(50% - 15px);
+    min-width: 300px;
+}
+
+.map-container iframe {
+    width: 100%;
+    height: 350px;
+    border-radius: 8px;
+}
+
+
+/* FOOTER */
+footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 15px 0;
+    margin-top: 30px;
+}
+
+.social-links a {
+    color: #FFC107; /* Color de acento para enlaces en footer */
+    text-decoration: none;
+    margin: 0 5px;
+}
+
+/* Media Queries para Responsive Design (Opcional, pero recomendado para buenas prácticas) */
+@media (max-width: 768px) {
+    .nav-menu {
+        flex-direction: column; /* Apila el menú en pantallas pequeñas */
+        align-items: center;
+    }
+    .destacados-container,
+    .product-cards-container,
+    .blog-post,
+    .info-contacto {
+        flex-direction: column; /* Apila secciones en pantallas pequeñas */
+    }
+    .product-card, .destacado-card, .miembro-equipo, .details, .map-container {
+        flex-basis: 100%; /* Ocupa todo el ancho */
+        min-width: initial;
+    }
+    .blog-post.flex-row-reverse {
+        flex-direction: column; /* Mantiene la columna al revertir */
+    }
+    .post-image {
+        flex: 0 0 auto;
+        width: 100%;
+    }
+}
